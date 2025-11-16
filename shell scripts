@@ -1,0 +1,68 @@
+<-- shel scripts---!>
+
+
+
+
+1.	Backup a Directory Script
+#!/bin/bash
+# Purpose: Backup a specified directory to a backup folder with a timestamp
+# Author: Harsh Singh
+# Date: 12-Nov-2025
+
+SRC_DIR="/path/to/source"                 # Directory to backup
+BACKUP_DIR="/path/to/backup"              # Destination backup folder
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")        # Current timestamp
+TARGET="${BACKUP_DIR}/backup_${TIMESTAMP}"# Final backup path
+
+# Create backup directory if it doesn't exist
+mkdir -p "$BACKUP_DIR"
+
+# Copy source to backup with timestamp
+cp -r "$SRC_DIR" "$TARGET"
+
+# Print backup message
+echo "Backup of $SRC_DIR done at $TARGET"
+
+---------------------------------------------------------------------------------------------------------------
+2.	CPU/Memory Monitoring Script
+#!/bin/bash
+# Purpose: Log CPU and memory usage to a file at regular intervals
+# Author: Harsh Singh
+# Date: 12-Nov-2025
+
+LOG_FILE="system_usage.log"               # Log file name
+INTERVAL=10                               # Interval in seconds
+
+# Write header if new log
+if [ ! -f "$LOG_FILE" ]; then
+  echo "Timestamp | CPU Usage | Memory Usage" > "$LOG_FILE"
+fi
+
+while true; do
+  # Get current CPU and memory stats
+  CPU=$(top -bn1 | grep "Cpu(s)" | awk '{print $2 + $4}') # %cpu usage
+  MEM=$(free -m | awk 'NR==2{printf "%s/%sMB (%.2f%%)", $3,$2,$3*100/$2 }')
+  # Log output with timestamp
+  echo "$(date +"%Y-%m-%d %H:%M:%S") | $CPU% | $MEM" >> "$LOG_FILE"
+  sleep $INTERVAL
+done
+---------------------------------------------------------------------------------------------------------------------------
+3.	Automated Download Task Script
+#!/bin/bash
+# Purpose: Download a file from the internet and save it to a predefined directory
+# Author: Harsh Singh
+# Date: 12-Nov-2025
+
+URL="https://example.com/sample.txt"      # File URL
+DEST_DIR="/path/to/destination"           # Where to save the file
+
+# Create destination directory if missing
+mkdir -p "$DEST_DIR"
+
+# Download the file with wget (or use curl)
+wget -O "$DEST_DIR/sample.txt" "$URL"
+# If using curl:
+# curl -o "$DEST_DIR/sample.txt" "$URL"
+
+echo "Downloaded $URL to $DEST_DIR/sample.txt"
+
